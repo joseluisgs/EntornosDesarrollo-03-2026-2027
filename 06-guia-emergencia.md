@@ -33,11 +33,11 @@ Piensa en Git como una escalera. Cada paso que subes (add → commit → push �
 
 ```mermaid
 flowchart TD
-    A["1. Working Tree<br/>Sin git add"] -->|Facil| B["2. Staging<br/>Sin git commit"]
-    B -->|Facil| C["3. Commit local<br/>Sin git push"]
+    A["1. Working Tree<br/>Sin git add"] -->|Fácil| B["2. Staging<br/>Sin git commit"]
+    B -->|Fácil| C["3. Commit local<br/>Sin git push"]
     C -->|Media| D["4. Push a GitHub<br/>Sin merge"]
-    D -->|Dificil| E["5. Merge en main<br/>Compartido"]
-    E -->|Muy dificil| F["6. Desplegado<br/>Produccion"]
+    D -->|Difícil| E["5. Merge en main<br/>Compartido"]
+    E -->|Muy difícil| F["6. Desplegado<br/>Producción"]
 
     style A fill:#4CAF50,color:#fff
     style B fill:#4CAF50,color:#fff
@@ -47,26 +47,26 @@ flowchart TD
     style F fill:#9C27B0,color:#fff
 ```
 
-> 💡 **¿Por qué?** Porque cada paso propaga el error a mas personas y sistemas. En el nivel 1, solo tu sabes que has hecho algo mal. En el nivel 6, todo el equipo y los clientes ven tu error.
+> 💡 **¿Por qué?** Porque cada paso propaga el error a más personas y sistemas. En el nivel 1, solo tú sabes que has hecho algo mal. En el nivel 6, todo el equipo y los clientes ven tu error.
 
 ## 6.2. Diagrama de decisión
 
-¿Que hacer segun donde este el error?
+¿Qué hacer según dónde esté el error?
 
 ```mermaid
 flowchart TD
-    A[¡Error en Git!] --> B{¿Esta solo en<br/>Working Tree?}
-    B -->|Si, sin git add| C[git restore archivo]
-    B -->|No| D{¿Esta en<br/>Staging?}
-    D -->|Si, sin commit| E[git restore --staged archivo]
-    D -->|No, ya commitee| F{¿Esta compartido?<br/>push, PR o mergeado}
-    F -->|No, solo local| G{¿Que nivel<br/>deshago?}
+    A[¡Error en Git!] --> B{¿Está solo en<br/>Working Tree?}
+    B -->|Sí, sin git add| C[git restore archivo]
+    B -->|No| D{¿Está en<br/>Staging?}
+    D -->|Sí, sin commit| E[git restore --staged archivo]
+    D -->|No, ya hay commit| F{¿Está compartido?<br/>push, PR o mergeado}
+    F -->|No, solo local| G{¿Qué nivel<br/>deshago?}
     G -->|Solo el commit| H[git reset --soft HEAD~1]
     G -->|Commit + staging| I[git reset --mixed HEAD~1]
     G -->|TODO| J[git reset --hard HEAD~1]
-    F -->|Si, compartido| K{¿Ya esta<br/>mergeado en main?}
+    F -->|Sí, compartido| K{¿Ya está<br/>mergeado en main?}
     K -->|No, solo push| L[git push --force-with-lease]
-    K -->|Si, mergeado| M[git revert HEAD]
+    K -->|Sí, mergeado| M[git revert HEAD]
 
     style C fill:#4CAF50,color:#fff
     style E fill:#4CAF50,color:#fff
@@ -79,30 +79,30 @@ flowchart TD
 
 ## 6.3. Niveles de dificultad
 
-| Nivel | Nivel de fallo | Donde esta el error | Herramienta | Dificultad |
+| Nivel | Nivel de fallo | Dónde está el error | Herramienta | Dificultad |
 |-------|----------------|---------------------|-------------|------------|
-| 1 | Minimo | Working Tree (sin add) | `git restore` | Trivial |
-| 2 | Minimo | Staging (sin commit) | `git restore --staged` | Trivial |
-| 3 | Bajo | Commit local (sin push) | `git reset` | Facil |
+| 1 | Mínimo | Working Tree (sin add) | `git restore` | Trivial |
+| 2 | Mínimo | Staging (sin commit) | `git restore --staged` | Trivial |
+| 3 | Bajo | Commit local (sin push) | `git reset` | Fácil |
 | 4 | Medio | Push local (sin merge) | `git push --force-with-lease` | Media |
 | 5 | Alto | Push compartido (sin merge) | `git revert` | Alta |
 | 6 | Muy alto | Mergeado en main | `git revert` | Alta |
-| 7 | Critico | Desplegado en produccion | `git revert` + hotfix | Muy alta |
+| 7 | Crítico | Desplegado en producción | `git revert` + hotfix | Muy alta |
 
-> 💡 **Consejo:** Si descubres el error en el **nivel 1-3** (trabajo local), la solucion es facil y segura. Si llegas al **nivel 4-7** (compartido), necesitas `git revert` y paciencia.
+> 💡 **Consejo:** Si descubres el error en el **nivel 1-3** (trabajo local), la solución es fácil y segura. Si llegas al **nivel 4-7** (compartido), necesitas `git revert` y paciencia.
 
 ## 6.4. Escenario 1: mensaje de commit mal
 
-**Nivel de fallo:** Minimo 💩
+**Nivel de fallo:** Mínimo 💩
 
-**Que paso:** Pusiste un mensaje que no toca ("fix", "asdf", "test").
-**Donde estas:** Commit local.
+**Qué pasó:** Pusiste un mensaje que no toca ("fix", "asdf", "test").
+**Dónde estás:** Commit local.
 
-**Por que estos pasos:** `git commit --amend` modifica el ultimo commit SIN crear uno nuevo. Es la forma mas limpia de corregir un mensaje porque no ensucia el historial con commits de "correccion".
+**Por qué estos pasos:** `git commit --amend` modifica el último commit SIN crear uno nuevo. Es la forma más limpia de corregir un mensaje porque no ensucia el historial con commits de "corrección".
 
-**Solucion:**
+**Solución:**
 ```bash
-git commit --amend -m "feat: anadir menu de cafeteria"
+git commit --amend -m "feat: añadir menú de cafetería"
 ```
 
 ```mermaid
@@ -117,20 +117,20 @@ gitGraph
 
 **Nivel de fallo:** Bajo 💩💩
 
-**Que paso:** Commiteaste un archivo que no tocaba o con cambios erroneos.
-**Donde estas:** Commit local, sin push.
+**Qué pasó:** Commiteaste un archivo que no tocaba o con cambios erróneos.
+**Dónde estás:** Commit local, sin push.
 
-**Por que estos pasos:** `git reset --soft HEAD~1` mueve el puntero HEAD un commit atras PERO mantiene los cambios en staging. Asi puedes corregir y re-commitar sin perder nada. Es como si el commit nunca hubiera existido.
+**Por qué estos pasos:** `git reset --soft HEAD~1` mueve el puntero HEAD un commit atrás PERO mantiene los cambios en staging. Así puedes corregir y volver a confirmar sin perder nada. Es como si el commit nunca hubiera existido.
 
-**Solucion:**
+**Solución:**
 ```bash
-# Opcion A: Mantener cambios en staging (recomendado)
+# Opción A: Mantener cambios en staging (recomendado)
 git reset --soft HEAD~1
 # Corregir el archivo
 git add .
 git commit -m "feat: archivo correcto"
 
-# Opcion B: Descartar cambios y volver al commit anterior
+# Opción B: Descartar cambios y volver al commit anterior
 git reset --hard HEAD~1
 ```
 
@@ -143,17 +143,17 @@ gitGraph
 
 ## 6.6. Escenario 3: etiqueta mal creada (local)
 
-**Nivel de fallo:** Minimo 💩
+**Nivel de fallo:** Mínimo 💩
 
-**Que paso:** Creaste un tag `v1.0` en vez de `v1.0.0`.
-**Donde estas:** Tag local, sin push.
+**Qué pasó:** Creaste un tag `v1.0` en vez de `v1.0.0`.
+**Dónde estás:** Tag local, sin push.
 
-**Por que estos pasos:** Los tags locales se borran con `git tag -d` (seguro). Si no lo has subido, es como si nunca hubiera existido.
+**Por qué estos pasos:** Los tags locales se borran con `git tag -d` (seguro). Si no lo has subido, es como si nunca hubiera existido.
 
-**Solucion:**
+**Solución:**
 ```bash
 git tag -d v1.0
-git tag -a v1.0.0 -m "Version 1.0.0 estable"
+git tag -a v1.0.0 -m "Versión 1.0.0 estable"
 ```
 
 ```mermaid
@@ -212,7 +212,7 @@ gitGraph
     commit id: "main antes"
     branch feature/login
     checkout feature/login
-    commit id: "Cambios correctos aqui"
+    commit id: "Cambios correctos aquí"
     checkout main
 ```
 
@@ -222,12 +222,12 @@ gitGraph
 
 **Nivel de fallo:** Medio 💩💩💩
 
-**Que paso:** Subiste un tag erroneo a GitHub.
-**Donde estas:** Tag en GitHub.
+**Qué pasó:** Subiste un tag erróneo a GitHub.
+**Dónde estás:** Tag en GitHub.
 
-**Por que estos pasos:** Primero borras el local (`git tag -d`), luego lo borras del remoto (`git push --delete`). Si solo borras el local, el remoto sigue ahi. Es como borrar una foto de tu movil pero no de Instagram.
+**Por qué estos pasos:** Primero borras el local (`git tag -d`), luego lo borras del remoto (`git push --delete`). Si solo borras el local, el remoto sigue ahí. Es como borrar una foto de tu móvil pero no de Instagram.
 
-**Solucion:**
+**Solución:**
 ```bash
 # Borrar tag local
 git tag -d v1.0
@@ -236,7 +236,7 @@ git tag -d v1.0
 git push origin --delete v1.0
 
 # Crear el correcto
-git tag -a v1.0.0 -m "Version 1.0.0"
+git tag -a v1.0.0 -m "Versión 1.0.0"
 git push origin v1.0.0
 ```
 
@@ -244,14 +244,14 @@ git push origin v1.0.0
 
 **Nivel de fallo:** Medio 💩💩💩
 
-**Que paso:** Fusionaste `feature/X` en `main` sin querer, sin push.
-**Donde estas:** Merge local.
+**Qué pasó:** Fusionaste `feature/X` en `main` sin querer, sin push.
+**Dónde estás:** Merge local.
 
-**Por que estos pasos:** `git reset --hard HEAD~1` mueve el puntero HEAD un commit atras y borra todo. Es destructivo pero seguro SI NO LO HAS SUBIDO. Como el merge es un solo commit, borrarlo es como si nunca hubiera pasado.
+**Por qué estos pasos:** `git reset --hard HEAD~1` mueve el puntero HEAD un commit atrás y borra todo. Es destructivo pero seguro SI NO LO HAS SUBIDO. Como el merge es un solo commit, borrarlo es como si nunca hubiera pasado.
 
-**Solucion:**
+**Solución:**
 ```bash
-# Deshacer el ultimo commit de merge
+# Deshacer el último commit de merge
 git reset --hard HEAD~1
 ```
 
@@ -261,18 +261,18 @@ git reset --hard HEAD~1
 
 **Nivel de fallo:** Alto 💩💩💩💩
 
-**Que paso:** Subiste commits que no corresponden a esa rama.
-**Donde estas:** Push a GitHub.
+**Qué pasó:** Subiste commits que no corresponden a esa rama.
+**Dónde estás:** Push a GitHub.
 
-**Por que estos pasos:** Si nadie mas ha hecho pull de esos commits, puedes usar `git push --force-with-lease` para sobrescribir el remoto. Si alguien ya los tiene, necesitas `git revert` para crear commits inversos. `--force-with-lease` es mas seguro que `--force` porque verifica que nadie mas ha subido cambios.
+**Por qué estos pasos:** Si nadie más ha hecho pull de esos commits, puedes usar `git push --force-with-lease` para sobrescribir el remoto. Si alguien ya los tiene, necesitas `git revert` para crear commits inversos. `--force-with-lease` es más seguro que `--force` porque verifica que nadie más ha subido cambios.
 
-**Solucion local (sin merge):**
+**Solución local (sin merge):**
 ```bash
-git reset --hard HEAD~N   # N = numero de commits a deshacer
+git reset --hard HEAD~N   # N = número de commits a deshacer
 git push --force-with-lease
 ```
 
-**Solucion compartida:**
+**Solución compartida:**
 ```bash
 # Para cada commit malo
 git revert <hash-del-commit>
@@ -283,30 +283,30 @@ git push
 
 **Nivel de fallo:** Muy alto 💩💩💩💩💩
 
-**Que paso:** Ya subiste el merge a GitHub.
-**Donde estas:** Merge compartido.
+**Qué pasó:** Ya subiste el merge a GitHub.
+**Dónde estás:** Merge compartido.
 
-**Por que estos pasos:** `git revert -m 1` crea un commit que deshace el merge SIN BORRAR el historial. Es la UNICA forma segura de deshacer un merge compartido. `git reset` borraría commits que otros tienen, rompiendo su trabajo.
+**Por qué estos pasos:** `git revert -m 1` crea un commit que deshace el merge SIN BORRAR el historial. Es la ÚNICA forma segura de deshacer un merge compartido. `git reset` borraría commits que otros tienen, rompiendo su trabajo.
 
-**Solucion:**
+**Solución:**
 ```bash
 # Revertir el merge (MANTENER el historial)
 git revert -m 1 <hash-del-merge>
 git push
 ```
 
-> ⚠️ **NUNCA uses `git reset` en codigo compartido.** Solo `git revert` es seguro.
+> ⚠️ **NUNCA uses `git reset` en código compartido.** Solo `git revert` es seguro.
 
 ## 6.12. Escenario 9: PR aceptada por error
 
-**Nivel de fallo:** Critico 💩💩💩💩💩
+**Nivel de fallo:** Crítico 💩💩💩💩💩
 
-**Que paso:** Fusionaste un PR que no debias en `main`.
-**Donde estas:** Merge en GitHub.
+**Qué pasó:** Fusionaste un PR que no debías en `main`.
+**Dónde estás:** Merge en GitHub.
 
-**Por que estos pasos:** Es igual al escenario 8. `git revert -m 1` crea un commit inverso. En GitHub, el propio boton "Revert" hace esto automaticamente creando un PR de revert.
+**Por qué estos pasos:** Es igual al escenario 8. `git revert -m 1` crea un commit inverso. En GitHub, el propio botón "Revert" hace esto automáticamente creando un PR de revert.
 
-**Solucion:**
+**Solución:**
 ```bash
 # Revertir el merge
 git revert -m 1 <hash-del-merge>
@@ -321,7 +321,7 @@ gitGraph
     commit id: "Revert: PR #42"
 ```
 
-> 💡 **En GitHub:** Ve al commit de merge → "Revert" button → crea automaticamente un PR de revert.
+> 💡 **En GitHub:** Ve al commit de merge → "Revert" → crea automáticamente un PR de revert.
 
 > 💡 **Buenas Prácticas:**
 > - **Siempre usa `git revert` en código compartido**, nunca `git reset`. `revert` crea un commit inverso sin romper el historial de otros.
@@ -335,13 +335,13 @@ gitGraph
 
 | Error | Nivel de fallo | Local | Compartido en GitHub |
 |-------|----------------|-------|----------------------|
-| Mensaje mal | Minimo 💩 | `git commit --amend` | `git commit --amend` + `--force-with-lease` |
+| Mensaje mal | Mínimo 💩 | `git commit --amend` | `git commit --amend` + `--force-with-lease` |
 | Contenido mal | Bajo 💩💩 | `git reset --soft/--hard` | `git revert` |
-| Tag mal | Minimo 💩 | `git tag -d` | `git tag -d` + `git push --delete` |
+| Tag mal | Mínimo 💩 | `git tag -d` | `git tag -d` + `git push --delete` |
 | Fusión por error | Medio 💩💩💩 | `git reset --hard HEAD~1` | `git revert -m 1` |
 | Rama equivocada | Bajo 💩💩 | `git stash` + `git checkout` | `git cherry-pick` + `git reset` |
 | Push equivocado | Alto 💩💩💩💩 | `git reset --hard` + `--force-with-lease` | `git revert` |
-| PR aceptada por error | Critico 💩💩💩💩💩 | `git revert` | `git revert -m 1` |
+| PR aceptada por error | Crítico 💩💩💩💩💩 | `git revert` | `git revert -m 1` |
 
 **¿Qué viene después?**
 
