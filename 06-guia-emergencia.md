@@ -167,12 +167,14 @@ gitGraph
 
 **Nivel de fallo:** Bajo 💩💩
 
-**Que paso:** Hiciste commits en `main` en vez de `feature/login`.
-**Donde estas:** Commits en rama incorrecta.
+**Qué pasó:** Hacías los cambios en `main` en vez de en `feature/login`.
+**Dónde estás:** Rama equivocada.
 
-**Por que estos pasos:** `git stash` guarda temporalmente tus cambios sin commit. Luego cambias de rama y los recuperas con `git stash pop`. Es como meter los papeles en un cajon temporal mientras ordenas la mesa.
+**Por qué estos pasos:** Aquí hay que separar dos casos, porque no se resuelven igual.
 
-**Solucion:**
+**Caso A — los cambios están sin confirmar (todavía no hay commit):** `git stash` recoge temporalmente lo que está sin commit. Después cambias de rama y lo recuperas con `git stash pop`. Es como meter los papeles en un cajón temporal mientras ordenas la mesa.
+
+**Solución:**
 ```bash
 # Guardar cambios temporalmente
 git stash push -m "Cambios que van a feature/login"
@@ -183,10 +185,27 @@ git checkout feature/login
 # Recuperar cambios
 git stash pop
 
-# Ahora si, commit
+# Ahora sí, confirmar
 git add .
 git commit -m "feat: login"
 ```
+
+**Caso B — los commits ya están hechos en `main`:** aquí el stash no sirve de nada, porque solo recoge cambios sin confirmar y no trabaja con commits. Lo que hay que hacer es trasladar esos commits a la rama correcta y después limpiar `main`. Fíjate en que **no hace falta volver a hacer el trabajo**: el `cherry-pick` los mueve tal cual, con su mensaje y su fecha.
+
+**Solución:**
+```bash
+# 1. Primero se rescatan los commits
+git checkout feature/login
+git cherry-pick main~2..main
+
+# 2. Después se limpia main
+git checkout main
+git reset --hard HEAD~2
+```
+
+⚠️ **El orden importa:** primero se rescata y luego se limpia. Si haces el `reset` al revés, los commits se quedan sin ninguna rama que apunte a ellos y tendrías que ir a buscarlos por el `reflog`.
+
+⚠️ **Solo si `main` no está subida:** si ya está en el remoto y otros la han visto, usa `git revert` en lugar de `git reset`, porque el `reset` reescribe una historia que ya es de todos.
 
 ```mermaid
 gitGraph
@@ -197,7 +216,7 @@ gitGraph
     checkout main
 ```
 
-> 💡 **Si los commits ya estan en `main`:** Usa `git cherry-pick <hash>` en la rama correcta, luego `git reset --hard HEAD~N` en `main` para quitarlos.
+> 💡 **Truco para no liarte:** el stash es el cajón donde dejas los papeles sin archivar; los commits ya hechos no van al cajón, se llevan de sitio con `cherry-pick`.
 
 ## 6.8. Escenario 5: etiqueta mal creada (remota)
 
